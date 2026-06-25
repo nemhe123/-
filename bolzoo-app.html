@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>💌 Болзооны форм</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap');
+*{box-sizing:border-box;margin:0;padding:0;}
+body{min-height:100vh;font-family:'Nunito',sans-serif;overflow-x:hidden;background:#0f0a14;color:white;}
+.bg{position:fixed;inset:0;background:linear-gradient(135deg,#1a0a1e,#0f0a14,#1a0510);z-index:0;}
+.bg-glow{position:fixed;width:500px;height:500px;border-radius:50%;background:radial-gradient(circle,rgba(255,80,130,0.13),transparent 70%);top:-100px;left:50%;transform:translateX(-50%);pointer-events:none;z-index:0;}
+.hbg{position:fixed;inset:0;pointer-events:none;z-index:1;overflow:hidden;}
+.hf{position:absolute;bottom:-60px;animation:floatUp linear infinite;opacity:0.4;}
+@keyframes floatUp{0%{transform:translateY(0) rotate(0deg);opacity:0.5;}100%{transform:translateY(-110vh) rotate(25deg);opacity:0;}}
+
+/* NAV */
+nav{position:relative;z-index:20;display:flex;justify-content:center;gap:8px;padding:20px 20px 0;}
+.nav-btn{padding:9px 22px;border:none;border-radius:50px;font-family:'Nunito',sans-serif;font-weight:800;font-size:0.82rem;cursor:pointer;transition:all 0.2s;}
+.nav-form{background:rgba(255,107,157,0.15);color:#ff6b9d;border:1.5px solid rgba(255,107,157,0.35);}
+.nav-dash{background:rgba(167,139,250,0.15);color:#a78bfa;border:1.5px solid rgba(167,139,250,0.35);}
+.nav-form.active{background:rgba(255,107,157,0.3);color:white;border-color:rgba(255,107,157,0.6);}
+.nav-dash.active{background:rgba(167,139,250,0.3);color:white;border-color:rgba(167,139,250,0.6);}
+
+/* WRAP */
+.wrap{position:relative;z-index:10;display:flex;align-items:center;justify-content:center;min-height:calc(100vh - 70px);padding:20px;}
+
+/* CARD */
+.card{background:rgba(255,255,255,0.06);backdrop-filter:blur(20px);border-radius:28px;padding:40px 32px;max-width:440px;width:100%;border:1px solid rgba(255,255,255,0.1);box-shadow:0 24px 64px rgba(0,0,0,0.4);text-align:center;position:relative;overflow:hidden;}
+.card::before{content:'';position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,#ff6b9d,#ffb347,#ff6b9d);background-size:200%;animation:shimmer 3s linear infinite;}
+@keyframes shimmer{0%{background-position:0%}100%{background-position:200%}}
+
+/* SCREENS */
+.screen{display:none;}
+.screen.active{display:block;animation:fadeUp 0.45s ease;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+.big-emoji{font-size:60px;display:block;margin-bottom:14px;animation:bob 2.5s ease-in-out infinite;}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+h2{font-size:1.35rem;font-weight:900;color:white;margin-bottom:8px;line-height:1.4;}
+.sub{font-size:0.83rem;color:rgba(255,255,255,0.45);margin-bottom:26px;}
+
+/* BUTTONS */
+.btn-group{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;}
+.btn{padding:14px 30px;border:none;border-radius:50px;font-size:0.95rem;font-weight:800;font-family:'Nunito',sans-serif;cursor:pointer;transition:all 0.22s cubic-bezier(0.34,1.56,0.64,1);min-width:120px;}
+.btn:hover{transform:translateY(-3px) scale(1.05);}.btn:active{transform:scale(0.96);}
+.btn-pink{background:linear-gradient(135deg,#ff6b9d,#ff2d75);color:white;box-shadow:0 8px 24px rgba(255,45,117,0.4);}
+.btn-purple{background:linear-gradient(135deg,#a78bfa,#7c3aed);color:white;box-shadow:0 8px 24px rgba(124,58,237,0.35);}
+.btn-blue{background:linear-gradient(135deg,#60a5fa,#2563eb);color:white;box-shadow:0 8px 24px rgba(37,99,235,0.35);}
+.btn-orange{background:linear-gradient(135deg,#fb923c,#ea580c);color:white;box-shadow:0 8px 24px rgba(234,88,12,0.35);}
+.btn-green{background:linear-gradient(135deg,#4ade80,#16a34a);color:white;box-shadow:0 8px 24px rgba(22,163,74,0.3);}
+.btn-teal{background:linear-gradient(135deg,#2dd4bf,#0d9488);color:white;box-shadow:0 8px 24px rgba(13,148,136,0.3);}
+.btn-rose{background:linear-gradient(135deg,#fb7185,#e11d48);color:white;box-shadow:0 8px 24px rgba(225,29,72,0.35);}
+.btn-sm{padding:11px 16px;font-size:0.82rem;min-width:0;}
+.btn-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:4px;}
+.btn-grid .btn{min-width:0;padding:11px 10px;font-size:0.8rem;}
+
+/* CALENDAR */
+.cal-wrap{margin:0 auto 18px;max-width:300px;}
+.cal-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;}
+.cal-header span{font-weight:800;font-size:0.9rem;color:rgba(255,255,255,0.85);}
+.cal-nav{background:none;border:none;font-size:1.1rem;cursor:pointer;color:#ff6b9d;padding:4px 8px;border-radius:8px;transition:background 0.15s;}
+.cal-nav:hover{background:rgba(255,107,157,0.15);}
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;}
+.cal-dn{font-size:0.66rem;font-weight:700;color:rgba(255,255,255,0.3);text-align:center;padding:3px 0;}
+.cal-day{aspect-ratio:1;display:flex;align-items:center;justify-content:center;border-radius:50%;font-size:0.78rem;font-weight:700;cursor:pointer;color:rgba(255,255,255,0.75);transition:all 0.15s;background:transparent;border:none;font-family:'Nunito',sans-serif;}
+.cal-day:hover:not(.empty):not(.past){background:rgba(255,107,157,0.2);color:#ff6b9d;}
+.cal-day.selected{background:linear-gradient(135deg,#ff6b9d,#ff2d75);color:white !important;box-shadow:0 3px 10px rgba(255,45,117,0.4);}
+.cal-day.today{border:1.5px solid #ff6b9d;}
+.cal-day.past{color:rgba(255,255,255,0.18);cursor:default;}
+.cal-day.empty{cursor:default;}
+#selDateTxt{color:#ff6b9d;font-weight:800;font-size:0.85rem;min-height:20px;margin-bottom:14px;}
+#nextCalBtn{opacity:0.35;pointer-events:none;}
+#nextCalBtn.ready{opacity:1;pointer-events:auto;}
+
+/* SAD */
+.sad-txt{font-size:0.95rem;color:rgba(255,255,255,0.5);line-height:1.75;margin-bottom:20px;}
+
+/* FINAL */
+.final-emoji{font-size:68px;display:block;margin-bottom:12px;animation:popIn 0.6s cubic-bezier(0.34,1.56,0.64,1);}
+@keyframes popIn{0%{transform:scale(0) rotate(-12deg);opacity:0}100%{transform:scale(1) rotate(0);opacity:1}}
+.final-title{font-size:1.4rem;font-weight:900;color:white;margin-bottom:6px;}
+.final-detail{background:rgba(255,107,157,0.1);border:1px solid rgba(255,107,157,0.2);border-radius:16px;padding:14px 18px;margin-top:14px;font-size:0.88rem;color:rgba(255,255,255,0.6);line-height:1.75;text-align:left;}
+.final-detail strong{color:#ff6b9d;}
+
+/* DASHBOARD */
+#dashView{position:relative;z-index:10;max-width:480px;margin:0 auto;padding:20px 20px 40px;min-height:calc(100vh - 70px);}
+.dash-title{text-align:center;margin-bottom:24px;}
+.dash-title h1{font-size:1.5rem;font-weight:900;background:linear-gradient(135deg,#ff6b9d,#a78bfa);-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+.live-dot{display:inline-block;width:7px;height:7px;background:#4ade80;border-radius:50%;margin-right:5px;animation:pulse 1.5s infinite;}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:0.3}}
+.live-label{font-size:0.78rem;color:#666;}
+.d-empty{text-align:center;padding:48px 20px;color:#444;}
+.d-empty .e{font-size:52px;display:block;margin-bottom:12px;}
+.d-empty p{font-size:0.88rem;line-height:1.6;}
+.d-card{background:rgba(255,255,255,0.05);border-radius:20px;padding:20px 22px;margin-bottom:14px;border:1px solid rgba(255,255,255,0.08);position:relative;overflow:hidden;}
+.d-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,#ff6b9d,#a78bfa);border-radius:20px 20px 0 0;}
+.d-label{font-size:0.68rem;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:#ff6b9d;margin-bottom:6px;}
+.d-value{font-size:1.15rem;font-weight:900;color:white;}
+.d-sub{font-size:0.75rem;color:#555;margin-top:3px;}
+.hearts-row{text-align:center;font-size:1.8rem;letter-spacing:6px;margin-bottom:16px;animation:hb 1.8s ease-in-out infinite;}
+@keyframes hb{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
+.love-quote{background:linear-gradient(135deg,rgba(255,107,157,0.08),rgba(167,139,250,0.06));border:1px solid rgba(255,107,157,0.18);border-radius:14px;padding:16px 18px;font-size:0.85rem;color:rgba(255,255,255,0.45);line-height:1.7;text-align:center;font-style:italic;margin-bottom:14px;}
+.ts{color:#333;font-size:0.75rem;text-align:center;}
+.ref-btn{display:block;margin:0 auto 20px;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);color:#666;padding:9px 24px;border-radius:50px;cursor:pointer;font-family:'Nunito',sans-serif;font-weight:700;font-size:0.82rem;transition:all 0.2s;}
+.ref-btn:hover{background:rgba(255,255,255,0.1);color:white;}
+</style>
+</head>
+<body>
+<div class="bg"></div>
+<div class="bg-glow"></div>
+<div class="hbg" id="hbg"></div>
+
+<nav>
+  <button class="nav-btn nav-form active" id="navForm" onclick="showView('form')">💌 Болзооны форм</button>
+  <button class="nav-btn nav-dash" id="navDash" onclick="showView('dash')">📊 Хариултууд</button>
+</nav>
+
+<!-- FORM VIEW -->
+<div id="formView">
+<div class="wrap"><div class="card">
+
+  <div class="screen active" id="s1">
+    <span class="big-emoji">💌</span>
+    <h2>Надтай хамт болзоонд явах уу?</h2>
+    <p class="sub">Зүрхнийхээ хариуг өгөөрэй ✨</p>
+    <div class="btn-group">
+      <button class="btn btn-pink" onclick="go('s2')">💕 Тийм</button>
+      <button class="btn btn-purple" onclick="go('s_sad')">🙈 Үгүй</button>
+    </div>
+  </div>
+
+  <div class="screen" id="s_sad">
+    <span class="big-emoji">🥺</span>
+    <h2>Харамсалтай байна...</h2>
+    <p class="sad-txt">Чиний хариуг сонсоод зүрх минь чимээгүй уйлна.<br>Гэвч чамайг сонгосон зүрх маань тэвчинэ. 💔<br><br>Нэг өдөр санаа өөрчлөгдвөл надад хэлээрэй... 🌹</p>
+    <button class="btn btn-purple" onclick="go('s1')">← Буцах</button>
+  </div>
+
+  <div class="screen" id="s2">
+    <span class="big-emoji">🗓️</span>
+    <h2>Хэзээ болзох вэ?</h2>
+    <p class="sub">Өдрөө сонгоорой 🌸</p>
+    <div class="cal-wrap">
+      <div class="cal-header">
+        <button class="cal-nav" onclick="changeMonth(-1)">◀</button>
+        <span id="calTitle"></span>
+        <button class="cal-nav" onclick="changeMonth(1)">▶</button>
+      </div>
+      <div class="cal-grid" id="calGrid">
+        <div class="cal-dn">Да</div><div class="cal-dn">Мя</div><div class="cal-dn">Лх</div><div class="cal-dn">Пү</div><div class="cal-dn">Ба</div><div class="cal-dn">Бя</div><div class="cal-dn">Ня</div>
+      </div>
+    </div>
+    <p id="selDateTxt"></p>
+    <button class="btn btn-pink" id="nextCalBtn" onclick="go('s3')">Үргэлжлүүлэх →</button>
+  </div>
+
+  <div class="screen" id="s3">
+    <span class="big-emoji">📍</span>
+    <h2>Хаана болзох вэ?</h2>
+    <p class="sub">Газраа сонго 💫</p>
+    <div class="btn-group">
+      <button class="btn btn-orange" onclick="finish('🏠 Гэртээ','🏠')">🏠 Гэртээ</button>
+      <button class="btn btn-blue" onclick="go('s_outside')">🌿 Гадуур</button>
+    </div>
+  </div>
+
+  <div class="screen" id="s_outside">
+    <span class="big-emoji">🌸</span>
+    <h2>Юу хийх вэ?</h2>
+    <p class="sub">Дуртайгаа сонгоорой 🎉</p>
+    <div class="btn-grid">
+      <button class="btn btn-pink btn-sm" onclick="finish('🍽️ Хоол идэх','🍽️')">🍽️ Хоол идэх</button>
+      <button class="btn btn-purple btn-sm" onclick="finish('🎬 Кино үзэх','🎬')">🎬 Кино үзэх</button>
+      <button class="btn btn-green btn-sm" onclick="finish('🚶 Гадуур алхах','🚶')">🚶 Гадуур алхах</button>
+      <button class="btn btn-teal btn-sm" onclick="finish('🍦 Зайрмаг идэх','🍦')">🍦 Зайрмаг идэх</button>
+      <button class="btn btn-blue btn-sm" onclick="finish('👨‍👩‍👧 Богд уул (гэр бүлтэй)','⛰️')">👨‍👩‍👧 Богд уул (гэр бүлтэй)</button>
+      <button class="btn btn-rose btn-sm" onclick="finish('🏔️ 2-уулаа Богд уул','🏔️')">🏔️ 2-уулаа Богд уул</button>
+    </div>
+  </div>
+
+  <div class="screen" id="s_final">
+    <span class="final-emoji" id="fEmoji">🥰</span>
+    <div class="final-title">Анхаарал тавьсанд баярлалаа! 💖</div>
+    <p class="sub">Чамтай хамт байхыг тэсэн ядан хүлээнэ 🌹</p>
+    <div class="final-detail">
+      📅 Огноо: <strong id="fDate">—</strong><br>
+      📍 Газар / үйл: <strong id="fActivity">—</strong><br><br>
+      Чиний хариулт миний зүрхийг дулаацуулж байна. Чамайг хайрлана. ❤️
+    </div>
+  </div>
+
+</div></div>
+</div>
+
+<!-- DASHBOARD VIEW -->
+<div id="dashView" style="display:none;">
+  <div class="dash-title">
+    <h1>💘 Болзооны хариулт</h1><br>
+    <span class="live-dot"></span><span class="live-label">Шууд харагдаж байна</span>
+  </div>
+  <button class="ref-btn" onclick="loadDash()">🔄 Шинэчлэх</button>
+  <div id="dashContent"></div>
+</div>
+
+<script>
+const SKEY = 'bolzoo_shared_v3';
+const MONTHS=['1-р сар','2-р сар','3-р сар','4-р сар','5-р сар','6-р сар','7-р сар','8-р сар','9-р сар','10-р сар','11-р сар','12-р сар'];
+let selDate=null, curM=new Date().getMonth(), curY=new Date().getFullYear();
+
+function showView(v){
+  document.getElementById('formView').style.display=v==='form'?'block':'none';
+  document.getElementById('dashView').style.display=v==='dash'?'block':'none';
+  document.getElementById('navForm').classList.toggle('active',v==='form');
+  document.getElementById('navDash').classList.toggle('active',v==='dash');
+  if(v==='dash') loadDash();
+}
+
+function go(id){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  if(id==='s2') renderCal();
+}
+
+function renderCal(){
+  document.getElementById('calTitle').textContent=MONTHS[curM]+' '+curY;
+  const grid=document.getElementById('calGrid');
+  while(grid.children.length>7) grid.removeChild(grid.lastChild);
+  const first=new Date(curY,curM,1).getDay();
+  const offset=(first+6)%7;
+  const days=new Date(curY,curM+1,0).getDate();
+  const today=new Date(); today.setHours(0,0,0,0);
+  for(let i=0;i<offset;i++){const e=document.createElement('div');e.className='cal-day empty';grid.appendChild(e);}
+  for(let d=1;d<=days;d++){
+    const btn=document.createElement('button');
+    btn.className='cal-day';btn.textContent=d;
+    const date=new Date(curY,curM,d);
+    if(date<today){btn.classList.add('past');}
+    else{
+      if(date.toDateString()===today.toDateString()) btn.classList.add('today');
+      const ds=curY+'-'+String(curM+1).padStart(2,'0')+'-'+String(d).padStart(2,'0');
+      if(selDate===ds) btn.classList.add('selected');
+      btn.onclick=()=>{
+        selDate=ds;
+        document.getElementById('selDateTxt').textContent='✅ '+curY+' оны '+MONTHS[curM]+' '+d+'-ний өдөр';
+        document.getElementById('nextCalBtn').classList.add('ready');
+        renderCal();
+      };
+    }
+    grid.appendChild(btn);
+  }
+}
+
+function changeMonth(d){
+  curM+=d;
+  if(curM>11){curM=0;curY++;}
+  if(curM<0){curM=11;curY--;}
+  renderCal();
+}
+
+function finish(activity, emoji){
+  document.getElementById('fEmoji').textContent=emoji;
+  document.getElementById('fDate').textContent=selDate||'—';
+  document.getElementById('fActivity').textContent=activity;
+  go('s_final');
+  launchConfetti();
+  const data={answer:'Тийм',date:selDate,activity,timestamp:new Date().toLocaleString('mn-MN')};
+  // Save to localStorage (works in same browser)
+  localStorage.setItem(SKEY, JSON.stringify(data));
+  // Broadcast to dashboard tab
+  try{const bc=new BroadcastChannel('bolzoo_ch');bc.postMessage(data);bc.close();}catch(e){}
+}
+
+const QUOTES=[
+  "Чамтай хамт байх минут бүр миний хувьд үнэт эрдэнэ. 💕",
+  "Чиний инээмсэглэл миний өдрийг дулаацуулах хамгийн хүчтэй нар. 🌸",
+  "Хайр гэдэг нь чамтай хамт байхад л мэдрэгддэг гайхамшиг. ✨",
+  "Чамтай хамт байх тэр мөчийг зүрх минь тэсэн ядан хүлээнэ. 🌹"
+];
+
+function loadDash(){
+  const el=document.getElementById('dashContent');
+  const raw=localStorage.getItem(SKEY);
+  if(!raw){
+    el.innerHTML='<div class="d-empty"><span class="e">⏳</span><p>Одоохондоо хариулт ирээгүй байна.<br>Болзооны форм линкийг илгээгээрэй!</p></div>';
+    return;
+  }
+  const data=JSON.parse(raw);
+  const quote=QUOTES[Math.floor(Math.random()*QUOTES.length)];
+  el.innerHTML=`
+    <div class="hearts-row">💕 💖 💗</div>
+    <div class="d-card"><div class="d-label">Хариулт</div><div class="d-value">💕 Тийм гэж хариуллаа!</div></div>
+    <div class="d-card"><div class="d-label">📅 Болзооны огноо</div><div class="d-value">📆 ${data.date||'—'}</div><div class="d-sub">Тэр өдрийг тэсэн ядан хүлээнэ</div></div>
+    <div class="d-card"><div class="d-label">📍 Үйл ажиллагаа</div><div class="d-value">${data.activity||'—'}</div></div>
+    <div class="love-quote">"${quote}"</div>
+    <div class="ts">Хариулсан: ${data.timestamp||''}</div>`;
+}
+
+function launchConfetti(){
+  const emojis=['💕','💖','🌸','✨','💗','🌹','💝','🎀'];
+  for(let i=0;i<20;i++){
+    setTimeout(()=>{
+      const el=document.createElement('div');el.className='hf';
+      el.textContent=emojis[Math.floor(Math.random()*emojis.length)];
+      el.style.left=Math.random()*100+'vw';
+      el.style.fontSize=(1+Math.random()*1.4)+'rem';
+      el.style.animationDuration=(4+Math.random()*4)+'s';
+      document.getElementById('hbg').appendChild(el);
+      setTimeout(()=>el.remove(),8000);
+    },i*120);
+  }
+}
+
+function spawnHeart(){
+  const emojis=['💕','💖','🌸','💗','✨'];
+  const el=document.createElement('div');el.className='hf';
+  el.textContent=emojis[Math.floor(Math.random()*emojis.length)];
+  el.style.left=Math.random()*100+'vw';
+  el.style.fontSize=(0.7+Math.random()*0.8)+'rem';
+  el.style.animationDuration=(10+Math.random()*8)+'s';
+  el.style.opacity='0.3';
+  document.getElementById('hbg').appendChild(el);
+  setTimeout(()=>el.remove(),18000);
+}
+setInterval(spawnHeart,1800);spawnHeart();spawnHeart();spawnHeart();
+
+try{
+  const bc=new BroadcastChannel('bolzoo_ch');
+  bc.onmessage=(e)=>{
+    localStorage.setItem(SKEY,JSON.stringify(e.data));
+    if(document.getElementById('dashView').style.display!=='none') loadDash();
+  };
+}catch(e){}
+
+setInterval(()=>{if(document.getElementById('dashView').style.display!=='none') loadDash();},4000);
+</script>
+</body>
+</html>
